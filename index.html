@@ -1,22 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Embed</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Embed</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Auto Embed</h1>
-    </header>
-    <main>
-        <textarea id="linkInput" placeholder="Enter your links here" rows="5"></textarea>
-        <textarea id="linkOutput" readonly placeholder="Transformed links will appear here"></textarea>
-    </main>
-    <footer>
-        <p><a href="https://github.com/Meji29" target="_blank" rel="noopener noreferrer">Meji @ 2025</a></p>
-    </footer>
-    <script src="app.js"></script>
+  <header>
+    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" d="M1 6h12v4h4v4h5V9h-4V4h6v5h5v5h3v4h-3v5h-5v5h-6v-5h4v-5H13v-4H9v-4H1zM1 22h8v-4h4v5H9v4H1z"/>
+    </svg>Auto Embed</h1>
+    <a href="https://github.com/Meji29/Auto-Embed">GitHub ↗</a>
+  </header>
+  <main>
+    <div class="bar">
+      <label for="linkInput">Links</label>
+      <button id="clear" disabled>Clear</button>
+    </div>
+    <textarea id="linkInput" spellcheck="false" placeholder="Paste links from X, Bluesky, or Instagram here" rows="6"></textarea>
+    <div class="settings">
+      <label for="provider">X embed service</label>
+      <select id="provider">
+        <option value="fixv">fixv</option>
+        <option value="mpreg">mpreg</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div id="customField" hidden>
+        <input id="custom" aria-label="Prefix or domain" placeholder="Prefix or domain" spellcheck="false" autocapitalize="none" aria-describedby="error">
+      </div>
+    </div>
+    <small id="error" role="status"></small>
+    <div class="bar">
+      <label for="linkOutput">Converted links</label>
+      <span id="feedback" role="status"></span>
+    </div>
+    <textarea id="linkOutput" readonly spellcheck="false" rows="6"></textarea>
+    <div class="actions">
+      <small>Up to 5 links per group for Discord</small>
+      <button id="copy" disabled>Copy links</button>
+    </div>
+  </main>
 </body>
 </html>
