@@ -72,3 +72,26 @@ button:disabled { cursor: default }
     #customField { flex-basis: 100% }
     small { font-size: 13px }
 }
+#tabs:not([hidden]) {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 4px 0;
+}
+#tabs button {
+    flex: none;
+    min-width: 40px;
+    padding: 8px 10px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    font-variant-numeric: tabular-nums;
+}
+#tabs button:hover { color: white }
+#tabs button:focus-visible { outline-offset: -2px }
+#tabs button[aria-selected="true"] {
+    color: var(--accent);
+    border-color: currentColor;
+}
+#copy { margin-left: auto }

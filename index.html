@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Auto Embed</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -36,9 +37,11 @@
       <label for="linkOutput">Converted links</label>
       <span id="feedback" role="status"></span>
     </div>
-    <textarea id="linkOutput" readonly spellcheck="false" rows="6"></textarea>
+    <div id="panel" role="tabpanel">
+      <textarea id="linkOutput" readonly spellcheck="false" rows="6"></textarea>
+    </div>
     <div class="actions">
-      <small>Up to 5 links per group for Discord</small>
+      <div id="tabs" role="tablist" aria-label="Link groups" hidden></div>
       <button id="copy" disabled>Copy links</button>
     </div>
   </main>
